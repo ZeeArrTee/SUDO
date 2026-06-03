@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+
+# Generated task outputs
+task1/outputs/
+task2/outputs/
+task3/outputs/
+
+# Raw data extracts that should stay out of Git history
+data/
