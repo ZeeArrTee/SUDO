@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studor Admin Student View</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">PathAI Admin</p>
+          <h1>Student Intelligence View</h1>
+        </div>
+        <div class="search-panel">
+          <label for="studentId">Student ID</label>
+          <div class="search-row">
+            <input id="studentId" inputmode="numeric" autocomplete="off" placeholder="11391" />
+            <button id="loadStudent" type="button">Load</button>
+          </div>
+          <div id="sampleIds" class="sample-row" aria-label="Sample student IDs"></div>
+        </div>
+      </section>
+
+      <section id="status" class="status">Loading CSV data...</section>
+
+      <section id="studentSummary" class="summary-grid hidden"></section>
+
+      <nav class="tabs" aria-label="Task tabs">
+        <button class="tab active" type="button" data-tab="task1">Task 1: General Stats</button>
+        <button class="tab" type="button" data-tab="task2">Task 2: Risk Prediction</button>
+        <button class="tab" type="button" data-tab="task3">Task 3: Course Recommendations</button>
+      </nav>
+
+      <section id="task1" class="tab-panel active">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Behavioral Scoring</p>
+            <h2>Weekly Engagement Trajectory</h2>
+          </div>
+          <div id="task1Badge" class="badge">No student loaded</div>
+        </div>
+        <div id="engagementChart" class="chart"></div>
+        <div class="content-grid">
+          <section>
+            <h3>Latest Snapshot</h3>
+            <div id="task1Latest" class="field-grid"></div>
+          </section>
+          <section>
+            <h3>Weekly Records</h3>
+            <div id="task1Table" class="table-wrap"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="task2" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Predictive Disengagement</p>
+            <h2>Week 6 Failure / Withdrawal Risk</h2>
+          </div>
+          <div id="riskBadge" class="badge">No student loaded</div>
+        </div>
+        <div id="riskOverview" class="summary-grid compact"></div>
+        <div class="content-grid">
+          <section>
+            <h3>Prediction Output</h3>
+            <div id="task2Prediction" class="field-grid"></div>
+          </section>
+          <section>
+            <h3>Week 6 Feature Data</h3>
+            <div id="task2Features" class="table-wrap"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="task3" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Course Matching</p>
+            <h2>Recommended Next Courses</h2>
+          </div>
+          <div id="recommendationBadge" class="badge">No student loaded</div>
+        </div>
+        <div class="content-grid">
+          <section>
+            <h3>Top Recommendations</h3>
+            <div id="recommendations" class="recommendation-list"></div>
+          </section>
+          <section>
+            <h3>Course History</h3>
+            <div id="courseHistory" class="table-wrap"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
